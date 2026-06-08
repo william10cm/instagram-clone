@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables (never commit secrets!)
+.env
+
+# Uploaded images (stored locally during development)
+uploads/
+
+# Logs
+*.log

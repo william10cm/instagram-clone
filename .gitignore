@@ -1,0 +1,24 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Build output ----
+dist/
+
+# ---- Environment variables (NEVER commit secrets!) ----
+# This matches .env in any folder, including server/.env
+.env
+.env.local
+
+# ---- Locally uploaded images (we use S3 now; this was for dev) ----
+uploads/
+
+# ---- Logs ----
+*.log
+npm-debug.log*
+
+# ---- Operating system / editor files ----
+.DS_Store
+Thumbs.db
+
+# ---- Local Claude Code settings (personal, not shared) ----
+.claude/settings.local.json

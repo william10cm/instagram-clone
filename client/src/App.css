@@ -1,0 +1,7 @@
+/* Layout for the main content area that holds each page. */
+
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}

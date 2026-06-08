@@ -1,0 +1,37 @@
+/* Global base styles applied to the whole page. */
+
+/* A simple reset so margins and box-sizing behave predictably. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+
+/* Links use our link color and only underline on hover. */
+a {
+  color: var(--color-link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons share a sensible default look; specific buttons override this. */
+button {
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Images never overflow their container. */
+img {
+  max-width: 100%;
+  display: block;
+}

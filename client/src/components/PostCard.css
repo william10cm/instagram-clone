@@ -1,0 +1,112 @@
+/* Styles for one post card. */
+
+.post-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+}
+
+/* Reused for the author name in the header, caption, and comments. */
+.post-author {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.post-date {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.post-image {
+  width: 100%;
+  /* Keep photos a consistent height; crop nicely instead of stretching. */
+  max-height: 600px;
+  object-fit: cover;
+  background-color: #000;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+}
+
+/* The heart like button. */
+.like-button {
+  background: none;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--color-text);
+}
+.like-button.liked {
+  color: var(--color-danger);
+}
+
+.post-likes {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.post-caption {
+  padding: 0 var(--space-md) var(--space-sm);
+}
+
+.post-comments-toggle {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  padding: 0 var(--space-md) var(--space-md);
+  font-size: 0.9rem;
+}
+
+.post-comments {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-md);
+}
+
+.post-no-comments {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-sm);
+}
+
+.comment {
+  margin-bottom: var(--space-sm);
+  font-size: 0.95rem;
+}
+
+/* The "add a comment" row: input grows, button stays its natural size. */
+.comment-form {
+  display: flex;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+.comment-form input {
+  flex: 1;
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+
+.comment-form button {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.comment-form button:hover {
+  color: var(--color-primary-hover);
+}

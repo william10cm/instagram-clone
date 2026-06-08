@@ -1,0 +1,23 @@
+/* Styles for the feed page (the list of posts). */
+
+.feed {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Centered text for loading and error states. */
+.feed-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xl);
+}
+
+/* Shown when there are no posts yet. */
+.feed-empty {
+  text-align: center;
+  margin-top: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  color: var(--color-text-muted);
+}

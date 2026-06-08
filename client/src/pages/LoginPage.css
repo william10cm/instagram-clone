@@ -1,0 +1,70 @@
+/* Styles for the login page. The register page uses very similar styles
+   in its own file so each page stays self-contained. */
+
+.auth {
+  max-width: 350px;
+  margin: var(--space-xl) auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-xl) var(--space-lg);
+  text-align: center;
+}
+
+.auth-title {
+  font-size: 2rem;
+  margin-bottom: var(--space-xs);
+}
+
+.auth-subtitle {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  text-align: left;
+}
+
+.auth-label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.auth-label input {
+  padding: var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+
+.auth-button {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  padding: var(--space-sm);
+  font-weight: 600;
+}
+.auth-button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Red box shown when login fails. */
+.auth-error {
+  background-color: #ffeaea;
+  color: var(--color-danger);
+  padding: var(--space-sm);
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+}
+
+.auth-switch {
+  margin-top: var(--space-lg);
+  font-size: 0.9rem;
+}

@@ -1,0 +1,29 @@
+/* Design tokens: shared colors and spacing for the whole app.
+   Defining them here once means we can restyle the app by editing
+   a single file. Every component's CSS uses these variables. */
+
+:root {
+  /* Colors */
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-border: #dbdbdb;
+  --color-text: #262626;
+  --color-text-muted: #8e8e8e;
+  --color-primary: #0095f6; /* Instagram-style blue */
+  --color-primary-hover: #1877f2;
+  --color-danger: #ed4956; /* the "like" heart red */
+  --color-link: #00376b;
+
+  /* Spacing scale (use these instead of random pixel values) */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Other reusable values */
+  --radius: 8px;
+  --max-width: 600px; /* feed column width */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}

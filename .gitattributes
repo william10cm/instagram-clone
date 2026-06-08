@@ -1,0 +1,4 @@
+# Normalize line endings: Git stores text files with LF and checks them out
+# using your OS's native style. This keeps the repo consistent across
+# Windows, Mac, and Linux and quiets the "LF will be replaced by CRLF" notices.
+* text=auto
