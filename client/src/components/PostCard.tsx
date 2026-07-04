@@ -7,6 +7,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
+import { useAuth } from '../auth/AuthContext';
 import type { Post, Comment } from '../types';
 import './PostCard.css';
 
@@ -19,7 +20,20 @@ function formatDate(iso: string): string {
   });
 }
 
-export default function PostCard({ post }: { post: Post }) {
+// onDeleted lets the parent list remove this post from the screen once the
+// server confirms it's gone. It's optional so PostCard still works anywhere
+// deletion isn't wired up.
+export default function PostCard({
+  post,
+  onDeleted,
+}: {
+  post: Post;
+  onDeleted?: (postId: number) => void;
+}) {
+  // The logged-in user, so we can show the Delete button only on their posts.
+  const { user } = useAuth();
+  const isOwner = user?.id === post.author_id;
+
   // Like state starts from what the server told us in the feed.
   const [liked, setLiked] = useState(post.liked_by_me);
   const [likeCount, setLikeCount] = useState(post.like_count);
@@ -79,6 +93,19 @@ export default function PostCard({ post }: { post: Post }) {
     }
   }
 
+  // Delete this post (photo + record) after a confirmation. On success we
+  // tell the parent so it can remove this card from the list.
+  async function handleDelete() {
+    if (!window.confirm('Delete this post? This cannot be undone.')) return;
+
+    try {
+      await api(`/posts/${post.id}`, { method: 'DELETE' });
+      onDeleted?.(post.id);
+    } catch (err) {
+      console.error('Failed to delete post:', err);
+    }
+  }
+
   return (
     <article className="post-card">
       {/* Header: who posted it */}
@@ -86,7 +113,15 @@ export default function PostCard({ post }: { post: Post }) {
         <Link to={`/profile/${post.username}`} className="post-author">
           {post.username}
         </Link>
-        <span className="post-date">{formatDate(post.created_at)}</span>
+        <div className="post-header-right">
+          <span className="post-date">{formatDate(post.created_at)}</span>
+          {/* Only the author sees the Delete button on their own posts. */}
+          {isOwner && (
+            <button className="post-delete" onClick={handleDelete}>
+              Delete
+            </button>
+          )}
+        </div>
       </header>
 
       {/* The photo itself */}

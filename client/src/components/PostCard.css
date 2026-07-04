@@ -21,9 +21,25 @@
   color: var(--color-text);
 }
 
+/* Right side of the header: date plus the owner's Delete button. */
+.post-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
 .post-date {
   font-size: 0.8rem;
   color: var(--color-text-muted);
+}
+
+/* Delete button, shown only on the current user's own posts. */
+.post-delete {
+  background: none;
+  border: none;
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .post-image {

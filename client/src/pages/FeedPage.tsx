@@ -39,10 +39,15 @@ export default function FeedPage() {
     );
   }
 
+  // Drop a post from the feed once it's been deleted on the server.
+  function handleDeleted(postId: number) {
+    setPosts((prev) => prev.filter((post) => post.id !== postId));
+  }
+
   return (
     <div className="feed">
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} />
+        <PostCard key={post.id} post={post} onDeleted={handleDeleted} />
       ))}
     </div>
   );

@@ -76,6 +76,7 @@ Open **http://localhost:5173** in your browser.
 | POST   | `/api/auth/login`             | Log in, returns a token      | No   |
 | GET    | `/api/posts`                  | Feed of all posts            | Yes  |
 | POST   | `/api/posts`                  | Create a post (photo upload) | Yes  |
+| DELETE | `/api/posts/:id`              | Delete your own post         | Yes  |
 | POST   | `/api/posts/:id/like`         | Like a post                  | Yes  |
 | DELETE | `/api/posts/:id/like`         | Unlike a post                | Yes  |
 | GET    | `/api/posts/:id/comments`     | List a post's comments       | Yes  |

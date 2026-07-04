@@ -3,7 +3,7 @@
 import { Router, Response } from "express";
 import { query } from "../db/pool.js";
 import { requireAuth, AuthRequest } from "../middleware/auth.js";
-import { upload, saveImage } from "../storage.js";
+import { upload, saveImage, deleteImage } from "../storage.js";
 
 const router = Router();
 
@@ -82,6 +82,42 @@ router.get("/", requireAuth, async (req: AuthRequest, res: Response) => {
   } catch (error) {
     console.error("Feed error:", error);
     res.status(500).json({ error: "Something went wrong loading the feed." });
+  }
+});
+
+// DELETE /api/posts/:postId
+// Delete a post. Protected, and only the post's own author may delete it.
+// We remove the photo from S3 first, then the row from the database. The
+// post's likes and comments are removed automatically by the ON DELETE
+// CASCADE rules in the schema, so we don't touch those tables here.
+router.delete("/:postId", requireAuth, async (req: AuthRequest, res: Response) => {
+  const postId = Number(req.params.postId);
+
+  try {
+    // Look up who owns the post and where its photo lives.
+    const found = await query(
+      "SELECT user_id, image_url FROM posts WHERE id = $1",
+      [postId]
+    );
+
+    const post = found.rows[0];
+    if (!post) {
+      return res.status(404).json({ error: "Post not found." });
+    }
+
+    // Only the author can delete their own post.
+    if (post.user_id !== req.userId) {
+      return res.status(403).json({ error: "You can only delete your own posts." });
+    }
+
+    // Remove the image from S3, then remove the database row.
+    await deleteImage(post.image_url);
+    await query("DELETE FROM posts WHERE id = $1", [postId]);
+
+    res.json({ success: true });
+  } catch (error) {
+    console.error("Delete post error:", error);
+    res.status(500).json({ error: "Something went wrong deleting your post." });
   }
 });
 

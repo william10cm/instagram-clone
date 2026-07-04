@@ -42,6 +42,18 @@ export default function ProfilePage() {
     return <p className="profile-message">{error || 'Profile not found.'}</p>;
   }
 
+  // Remove a deleted post from the profile and lower the post count.
+  function handleDeleted(postId: number) {
+    setProfile((prev) =>
+      prev
+        ? {
+            user: { ...prev.user, post_count: prev.user.post_count - 1 },
+            posts: prev.posts.filter((post) => post.id !== postId),
+          }
+        : prev
+    );
+  }
+
   const { user, posts } = profile;
 
   // The profile endpoint's posts don't repeat the author's name on each
@@ -69,7 +81,7 @@ export default function ProfilePage() {
       ) : (
         <div className="profile-posts">
           {postsWithAuthor.map((post) => (
-            <PostCard key={post.id} post={post} />
+            <PostCard key={post.id} post={post} onDeleted={handleDeleted} />
           ))}
         </div>
       )}
