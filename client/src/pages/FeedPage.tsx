@@ -1,6 +1,3 @@
-// The feed: a list of every post, newest first. We load the posts once
-// when the page first appears.
-
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
@@ -13,8 +10,6 @@ export default function FeedPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // useEffect with an empty [] dependency list runs once, after the first
-  // render. This is where we fetch the feed.
   useEffect(() => {
     api<Post[]>('/posts')
       .then((data) => setPosts(data))
@@ -39,7 +34,6 @@ export default function FeedPage() {
     );
   }
 
-  // Drop a post from the feed once it's been deleted on the server.
   function handleDeleted(postId: number) {
     setPosts((prev) => prev.filter((post) => post.id !== postId));
   }

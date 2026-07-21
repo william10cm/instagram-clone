@@ -1,7 +1,3 @@
-// The top navigation bar, shown on every page when logged in.
-// It links to the feed, the upload page, the user's own profile,
-// and provides a logout button.
-
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import './Navbar.css';
@@ -10,7 +6,6 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
-  // If nobody is logged in, don't show the navbar at all.
   if (!user) {
     return null;
   }

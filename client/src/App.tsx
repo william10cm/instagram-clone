@@ -1,6 +1,3 @@
-// The top-level component. It defines every page (route) in the app and
-// shows the navbar above whichever page is active.
-
 import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -18,11 +15,9 @@ export default function App() {
 
       <main className="page">
         <Routes>
-          {/* Public pages */}
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
-          {/* Private pages: wrapped so only logged-in users can see them */}
           <Route
             path="/"
             element={
@@ -48,7 +43,6 @@ export default function App() {
             }
           />
 
-          {/* Anything else redirects to the feed. */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

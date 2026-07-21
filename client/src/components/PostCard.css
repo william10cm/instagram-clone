@@ -1,5 +1,3 @@
-/* Styles for one post card. */
-
 .post-card {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -15,13 +13,11 @@
   padding: var(--space-md);
 }
 
-/* Reused for the author name in the header, caption, and comments. */
 .post-author {
   font-weight: 600;
   color: var(--color-text);
 }
 
-/* Right side of the header: date plus the owner's Delete button. */
 .post-header-right {
   display: flex;
   align-items: center;
@@ -33,7 +29,6 @@
   color: var(--color-text-muted);
 }
 
-/* Delete button, shown only on the current user's own posts. */
 .post-delete {
   background: none;
   border: none;
@@ -44,7 +39,6 @@
 
 .post-image {
   width: 100%;
-  /* Keep photos a consistent height; crop nicely instead of stretching. */
   max-height: 600px;
   object-fit: cover;
   background-color: #000;
@@ -57,7 +51,6 @@
   padding: var(--space-sm) var(--space-md);
 }
 
-/* The heart like button. */
 .like-button {
   background: none;
   border: none;
@@ -102,7 +95,6 @@
   font-size: 0.95rem;
 }
 
-/* The "add a comment" row: input grows, button stays its natural size. */
 .comment-form {
   display: flex;
   gap: var(--space-sm);

@@ -1,15 +1,8 @@
-// This file manages WHO is logged in, for the whole app.
-//
-// React "Context" lets us share the current user with every component
-// without passing props down manually through each level. Any component
-// can call useAuth() to read the user or to log in / out.
-
 import { createContext, useContext, useState } from 'react';
 import type { ReactNode } from 'react';
 import { api } from '../api';
 import type { User } from '../types';
 
-// The shape of everything our auth context provides.
 interface AuthContextValue {
   user: User | null;
   login: (email: string, password: string) => Promise<void>;
@@ -19,21 +12,17 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-// The API returns this shape from /auth/login and /auth/register.
 interface AuthResponse {
   user: User;
   token: string;
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  // Start by reading any saved user from localStorage so a page refresh
-  // keeps the user logged in.
   const [user, setUser] = useState<User | null>(() => {
     const saved = localStorage.getItem('user');
     return saved ? (JSON.parse(saved) as User) : null;
   });
 
-  // Save the token and user after a successful login or registration.
   function saveSession(data: AuthResponse) {
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
@@ -69,7 +58,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
 }
 
-// A convenience hook so components can write: const { user } = useAuth();
 export function useAuth(): AuthContextValue {
   const context = useContext(AuthContext);
   if (!context) {

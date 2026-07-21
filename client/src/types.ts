@@ -1,6 +1,3 @@
-// Shared TypeScript types describing the data our API returns.
-// Keeping them in one place means every component agrees on the shapes.
-
 export interface User {
   id: number;
   username: string;

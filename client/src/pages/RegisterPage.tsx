@@ -1,6 +1,3 @@
-// The registration page: username + email + password. On success the user
-// is logged in automatically (the server returns a token) and sent to the feed.
-
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';

@@ -1,19 +1,13 @@
-// Routes for viewing user profiles.
-
 import { Router, Response } from "express";
 import { query } from "../db/pool.js";
 import { requireAuth, AuthRequest } from "../middleware/auth.js";
 
 const router = Router();
 
-// GET /api/users/:username
-// Return a user's public profile plus all of their posts (newest first).
-// Protected so we can mark whether the current viewer liked each post.
 router.get("/:username", requireAuth, async (req: AuthRequest, res: Response) => {
   const { username } = req.params;
 
   try {
-    // 1) Find the user. We never include the password hash.
     const userResult = await query(
       `SELECT id, username, bio, avatar_url, created_at
        FROM users
@@ -26,8 +20,6 @@ router.get("/:username", requireAuth, async (req: AuthRequest, res: Response) =>
       return res.status(404).json({ error: "User not found." });
     }
 
-    // 2) Find that user's posts, with like and comment counts. This is the
-    //    same idea as the feed query, but filtered to one author.
     const postsResult = await query(
       `SELECT
          p.id,

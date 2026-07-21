@@ -1,6 +1,3 @@
-// A user's profile: their username, post count, bio, and all their posts.
-// The :username part of the URL tells us whose profile to load.
-
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { api } from '../api';
@@ -8,22 +5,18 @@ import type { User, Post } from '../types';
 import PostCard from '../components/PostCard';
 import './ProfilePage.css';
 
-// The shape the /users/:username endpoint returns.
 interface ProfileResponse {
   user: User & { post_count: number };
   posts: Post[];
 }
 
 export default function ProfilePage() {
-  // Read the username from the URL, e.g. /profile/william
   const { username } = useParams<{ username: string }>();
 
   const [profile, setProfile] = useState<ProfileResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Reload whenever the username in the URL changes (e.g. clicking a
-  // different user's name).
   useEffect(() => {
     setLoading(true);
     setError('');
@@ -42,7 +35,6 @@ export default function ProfilePage() {
     return <p className="profile-message">{error || 'Profile not found.'}</p>;
   }
 
-  // Remove a deleted post from the profile and lower the post count.
   function handleDeleted(postId: number) {
     setProfile((prev) =>
       prev
@@ -56,9 +48,6 @@ export default function ProfilePage() {
 
   const { user, posts } = profile;
 
-  // The profile endpoint's posts don't repeat the author's name on each
-  // post (we already know whose profile this is). PostCard needs it, so we
-  // add the author's info back onto each post here.
   const postsWithAuthor: Post[] = posts.map((post) => ({
     ...post,
     username: user.username,

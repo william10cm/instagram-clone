@@ -1,14 +1,11 @@
-/* Styles for the top navigation bar. */
-
 .navbar {
   background-color: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
-  position: sticky; /* stays at the top while scrolling */
+  position: sticky;
   top: 0;
   z-index: 10;
 }
 
-/* Center the bar's contents and limit the width to match the feed. */
 .navbar-inner {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -48,10 +45,6 @@
   color: var(--color-primary-hover);
 }
 
-/* --- Phone layout ---
-   On narrow screens there isn't room for the logo and all four links on
-   one line, so we stack them: the logo on top, the links centered below.
-   The "max-width: 480px" means these rules only apply on small screens. */
 @media (max-width: 480px) {
   .navbar-inner {
     flex-direction: column;
@@ -63,7 +56,6 @@
     font-size: 1.2rem;
   }
 
-  /* Let the links share the row evenly and stay easy to tap. */
   .navbar-links {
     gap: var(--space-md);
     font-size: 0.95rem;

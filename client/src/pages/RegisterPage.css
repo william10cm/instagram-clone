@@ -1,6 +1,3 @@
-/* Styles for the registration page. These mirror the login page so the
-   two screens feel consistent, while keeping each page's CSS self-contained. */
-
 .auth {
   max-width: 350px;
   margin: var(--space-xl) auto;

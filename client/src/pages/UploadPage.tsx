@@ -1,6 +1,3 @@
-// The upload page: choose a photo, preview it, add a caption, and post.
-// Because we are sending a file, we use FormData instead of JSON.
-
 import { useState } from 'react';
 import type { FormEvent, ChangeEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -17,8 +14,6 @@ export default function UploadPage() {
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // When the user picks a file, remember it and build a local preview URL
-  // so they can see the image before uploading.
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const selected = event.target.files?.[0] ?? null;
     setFile(selected);
@@ -34,9 +29,6 @@ export default function UploadPage() {
       return;
     }
 
-    // FormData lets us send the file and caption together as multipart data,
-    // which is what our backend's upload route expects. The field names
-    // ("image" and "caption") must match the backend.
     const formData = new FormData();
     formData.append('image', file);
     formData.append('caption', caption);
@@ -44,7 +36,7 @@ export default function UploadPage() {
     setSubmitting(true);
     try {
       await api<Post>('/posts', { method: 'POST', body: formData });
-      navigate('/'); // back to the feed to see the new post
+      navigate('/');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Upload failed.');
       setSubmitting(false);
@@ -63,7 +55,6 @@ export default function UploadPage() {
           <input type="file" accept="image/*" onChange={handleFileChange} />
         </label>
 
-        {/* Show a preview once a file is selected. */}
         {previewUrl && (
           <img className="upload-preview" src={previewUrl} alt="Preview" />
         )}
